@@ -1,9 +1,6 @@
 class Solution {
     public long countSubarrays(int[] nums, long k) {
         int n=nums.length;
-        if(k<1||n<0){
-            return 0;
-        }
         long count=0;
         long sum=0;
         long score=1;
