@@ -1,26 +1,21 @@
 class Solution {
     public int missingInteger(int[] nums) {
-        int sum = 0;
-        sum+=nums[0];
-        for (int j = 1; j < nums.length; j++) {
-            if (nums[j] == nums[j - 1] + 1) {
-                sum += nums[j];
+        int sum = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] == nums[i - 1] + 1) {
+                sum += nums[i];
             } else {
                 break;
             }
         }
-        while (inArray(nums, sum)) {
-            sum += 1;
+        Set<Integer> set = new HashSet<>();
+        for (int num : nums) {
+            set.add(num);
+        }
+
+        while (set.contains(sum)) {
+            sum++;
         }
         return sum;
-    }
-
-    public boolean inArray(int[] nums, int x) {
-        for (int j = 0; j < nums.length; j++) {
-            if (nums[j] == x) {
-                return true;
-            }
-        }
-        return false;
     }
 }
