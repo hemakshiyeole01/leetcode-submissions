@@ -21,9 +21,6 @@ class Solution {
         if(l1.val>l2.val){
             ml.next=l2;
             l2=l2.next;
-        }else if(l1.val>l2.val){
-            ml.next=l1;
-            l1=l1.next;
         }else{
             ml.next=l1;
             l1=l1.next;
