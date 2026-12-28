@@ -17,24 +17,38 @@ class Solution {
     public Node copyRandomList(Node head) {
         if (head == null) return null;
 
-        Map<Node, Node> map = new HashMap<>();
-
-        // Pass 1: Create all cloned nodes and store in map
+        // 1. Create new list w/ same values (interleaved)
         Node curr = head;
         while (curr != null) {
-            map.put(curr, new Node(curr.val));
-            curr = curr.next;
+            Node newNode = new Node(curr.val);
+            newNode.next = curr.next;
+            curr.next = newNode;
+            curr = newNode.next;
         }
 
-        // Pass 2: Connect next and random pointers
+        // 2. Copy the random pointers
         curr = head;
         while (curr != null) {
-            Node copy = map.get(curr);
-            copy.next = map.get(curr.next);
-            copy.random = map.get(curr.random);
-            curr = curr.next;
+            if (curr.random != null) {
+                curr.next.random = curr.random.next;
+            }
+            curr = curr.next.next;
         }
 
-        return map.get(head);
+        // 3. Separate the two lists
+        curr = head;
+        Node newHead = head.next;
+        Node newCurr = newHead;
+        while (curr != null) {
+            curr.next = newCurr.next;
+            curr = curr.next;
+            if (curr != null) {
+                newCurr.next = curr.next;
+                newCurr = newCurr.next;
+            }
+        }
+
+        return newHead;
     }
 }
+
